@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeoStream WR4: descargar la app para Android (web oficial)</title>
+<meta name="description" content="NeoStream WR4 reúne series, películas y TV en vivo con guía de programación en una app para Android rápida, ordenada y hecha para disfrutar.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="%ORIGIN%/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoStream WR4","alternateName":"NeoStream","operatingSystem":"Android","applicationCategory":"EntertainmentApplication","url":"%ORIGIN%/","downloadUrl":"%ORIGIN%/descargar","image":"%ORIGIN%/og.png"}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NeoStream WR4">
+<meta property="og:title" content="NeoStream WR4 · Series, películas y TV en vivo">
+<meta property="og:description" content="Todo tu entretenimiento en una sola app para Android. Descárgala desde su web oficial.">
+<meta property="og:image" content="%ORIGIN%/og.png">
+<meta property="og:url" content="%ORIGIN%/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="%ORIGIN%/og.png">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#000; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+    --txt:#fff; --mute:#a1a1a8; --red:#e50914; --red2:#ff3b47;
+    --r:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- fondo con brillo ---------- */
+  .glow{position:absolute;inset:0 0 auto 0;height:900px;pointer-events:none;z-index:0;overflow:hidden}
+  .glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .glow::before{width:520px;height:520px;right:-160px;top:-120px;background:radial-gradient(circle,#b30a16,transparent 70%)}
+  .glow::after{width:460px;height:460px;left:-200px;top:260px;background:radial-gradient(circle,#4a0a10,transparent 70%)}
+  header,section,footer{position:relative;z-index:1}
+
+  /* ---------- barra superior ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.62);
+      backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);
+      border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .nav-links{display:none;gap:26px;color:var(--mute);font-size:14.5px}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;font-weight:700;
+       font-size:16px;padding:15px 24px;border:0;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+  .btn:active{transform:scale(.97)}
+  .btn-main{background:#fff;color:#000;box-shadow:0 10px 30px rgba(255,255,255,.14)}
+  .btn-main:hover{box-shadow:0 12px 38px rgba(255,255,255,.26);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-sm{padding:10px 18px;font-size:14.5px;border-radius:12px}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 30px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#e9e9ee;background:rgba(255,255,255,.07);
+         border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#32d74b;box-shadow:0 0 0 4px rgba(50,215,75,.18)}
+  h1{font-size:clamp(36px,9.4vw,68px);line-height:1.04;letter-spacing:-1.4px;margin:0 auto 18px;max-width:14ch;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#ff4a55,#e50914 55%,#a1060f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(16px,4.2vw,20px);color:var(--mute);max-width:34em;margin:0 auto 30px}
+  .cta{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:380px;margin:0 auto}
+  .cta .btn{width:100%}
+  .mini{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:24px;font-size:13.5px;color:var(--mute)}
+  .mini span{display:inline-flex;align-items:center;gap:7px}
+  .mini svg{width:15px;height:15px;color:#32d74b}
+
+  /* ---------- telefono ---------- */
+  .stage{position:relative;display:flex;justify-content:center;margin-top:46px;padding-bottom:6px}
+  .stage::before{content:"";position:absolute;width:340px;height:340px;background:radial-gradient(circle,rgba(229,9,20,.55),transparent 68%);
+                 filter:blur(40px);top:70px;z-index:0}
+  .phone{position:relative;z-index:1;width:min(78vw,290px);aspect-ratio:9/18.6;border-radius:42px;
+         background:#0a0a0c;border:1px solid rgba(255,255,255,.16);padding:9px;
+         box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 6px #111114,0 0 80px rgba(229,9,20,.18)}
+  .screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#050505}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:34%;height:20px;background:#000;border-radius:14px;z-index:5}
+  .hero-card{margin:34px 12px 0;border-radius:20px;height:46%;position:relative;overflow:hidden;
+             background:linear-gradient(160deg,#5b0b13 0%,#1b0d3a 55%,#08121f 100%)}
+  .hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+  .hero-card .ttl{position:absolute;left:14px;right:14px;bottom:54px;z-index:2;font-weight:800;font-size:17px;line-height:1.1}
+  .hero-card .sub{position:absolute;left:14px;bottom:38px;z-index:2;font-size:10px;color:#c9c9cf}
+  .hero-card .play{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;height:24px;border-radius:8px;background:#fff;color:#000;
+                   font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px}
+  .row-t{margin:14px 14px 7px;font-weight:800;font-size:11.5px}
+  .posters{display:flex;gap:7px;padding:0 14px}
+  .posters i{flex:1;aspect-ratio:2/3;border-radius:9px}
+  .p1{background:linear-gradient(160deg,#ff6a3d,#6b1d4f)}
+  .p2{background:linear-gradient(160deg,#3d9bff,#14204f)}
+  .p3{background:linear-gradient(160deg,#ffd23d,#7a3a0a)}
+  .dock{position:absolute;left:12px;right:12px;bottom:12px;height:46px;border-radius:24px;background:rgba(32,32,36,.9);
+        border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-around;backdrop-filter:blur(8px)}
+  .dock b{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+  .dock svg{width:14px;height:14px;opacity:.75}
+  .dock .on{background:#fff}.dock .on svg{opacity:1;color:#000}
+  .float{position:absolute;z-index:2;background:rgba(24,24,28,.86);border:1px solid var(--line);backdrop-filter:blur(10px);
+         -webkit-backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;font-size:11px;text-align:left;
+         box-shadow:0 18px 40px rgba(0,0,0,.6);animation:flota 6s ease-in-out infinite}
+  .float b{display:block;font-size:12px}
+  .float small{color:var(--mute)}
+  .f1{left:max(0px,calc(50% - 190px));top:96px}
+  .f2{right:max(0px,calc(50% - 190px));bottom:76px;animation-delay:-3s}
+  .bar{height:4px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:6px;width:118px;overflow:hidden}
+  .bar i{display:block;height:100%;width:62%;background:var(--red)}
+  @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------- secciones ---------- */
+  section{padding:68px 0}
+  .eyebrow{color:var(--red2);font-weight:800;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(28px,7vw,44px);line-height:1.1;letter-spacing:-.9px;margin:0 0 14px;font-weight:800}
+  .sec-lead{color:var(--mute);font-size:clamp(15.5px,3.8vw,18px);max-width:36em;margin:0}
+  .head{margin-bottom:38px}
+  .head.c{text-align:center}.head.c .sec-lead{margin:0 auto}
+
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s,border-color .25s,background .25s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.065)}
+  .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+       background:linear-gradient(145deg,rgba(229,9,20,.28),rgba(229,9,20,.08));border:1px solid rgba(229,9,20,.4);color:#ff6b74}
+  .ico svg{width:23px;height:23px}
+  .card{display:grid;grid-template-columns:46px 1fr;column-gap:15px;padding:18px}
+  .card .ico{margin:0;grid-row:span 2}
+  .card h3{margin:2px 0 5px;font-size:17.5px;letter-spacing:-.2px}
+  .card p{margin:0;color:var(--mute);font-size:15px}
+
+  /* ---------- bloque TV en vivo ---------- */
+  .split{display:grid;gap:34px;align-items:center;grid-template-columns:minmax(0,1fr)}
+  .split>*{min-width:0}
+  .checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;color:#d8d8de;font-size:15.5px}
+  .checks svg{flex:none;width:21px;height:21px;color:#32d74b;margin-top:2px}
+  .tv{min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .tv-h{display:flex;gap:8px;margin-bottom:14px;overflow:hidden}
+  .chip{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);white-space:nowrap}
+  .chip.on{background:#fff;color:#000}
+  .ch{display:flex;gap:13px;align-items:center;padding:12px 6px;border-top:1px solid var(--line)}
+  .ch:first-of-type{border-top:0}
+  .lg{width:48px;height:48px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff}
+  .ch-i{flex:1;min-width:0}
+  .ch-i strong{display:block;font-size:15px}
+  .ch-i span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg{height:3px;border-radius:2px;background:rgba(255,255,255,.14);margin:7px 0 4px;overflow:hidden}
+  .pg i{display:block;height:100%;background:var(--red)}
+
+  /* ---------- pasos ---------- */
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 24px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+                background:#fff;color:#000;font-weight:900;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:18.5px}
+  .step p{margin:0;color:var(--mute);font-size:15px}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:background .2s}
+  details[open]{background:rgba(255,255,255,.065)}
+  summary{cursor:pointer;list-style:none;font-weight:700;font-size:16.5px;padding:18px 28px 18px 0;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--mute);transition:transform .25s}
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details p{margin:0 0 18px;color:var(--mute);font-size:15px}
+
+  /* ---------- cierre ---------- */
+  .final{position:relative;overflow:hidden;text-align:center;border-radius:30px;padding:54px 24px;border:1px solid rgba(255,255,255,.14);
+         background:radial-gradient(120% 140% at 50% 0%,rgba(229,9,20,.5),rgba(20,0,2,.9) 60%,#000)}
+  .final img{width:76px;height:76px;border-radius:20px;margin:0 auto 20px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  .final h2{max-width:15ch;margin:0 auto 12px}
+  .final p{color:#cfcfd6;margin:0 auto 28px;max-width:30em}
+  .final .btn{max-width:360px;width:100%}
+
+  footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+  .foot{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+  .foot a:hover{color:#fff}
+
+  /* ---------- aparicion suave ---------- */
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+
+  @media (min-width:700px){
+    .nav-links{display:flex}
+    .cta{flex-direction:row;max-width:none;justify-content:center}
+    .cta .btn{width:auto;min-width:230px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .foot{flex-direction:row;justify-content:space-between;text-align:left}
+  }
+  @media (min-width:980px){
+    .hero{padding:78px 0 40px}
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+    .split.rev .tv{order:-1}
+    .card{display:block;padding:26px}
+    .card .ico{margin:0 0 16px}
+    .card h3{margin:0 0 7px;font-size:18.5px}
+    section{padding:92px 0}
+    .f1{left:calc(50% - 300px);top:140px}.f2{right:calc(50% - 300px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .float{animation:none}
+    .js .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="/logo.png" alt="" width="34" height="34">NeoStream</a>
+    <div class="nav-links">
+      <a href="#funciones">Funciones</a>
+      <a href="#tv">TV en vivo</a>
+      <a href="#como">Cómo empezar</a>
+      <a href="#faq">Preguntas</a>
+      <a href="/nuevo">Nuevo</a>
+      <a href="/solicitar">Solicitar</a>
+    </div>
+    <a class="btn btn-main btn-sm" href="/descargar" rel="noopener">Descargar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge rv"><i></i> NeoStream WR4 para Android</div>
+    <h1 class="rv">Todo tu entretenimiento en <em>una sola app</em></h1>
+    <p class="lead rv">Series, películas y TV en vivo con guía de programación. Rápida, ordenada y hecha para que pases menos tiempo buscando y más tiempo viendo.</p>
+    <p class="rv"><a href="/nuevo" style="text-decoration:underline">Ver lo recién agregado</a></p>
+    <div class="cta rv">
+      <a class="btn btn-main" href="/descargar" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.2c.4-1.6-.6-2.3-1.7-1.9L1.4 9.6c-1.5.6-1.5 1.5-.3 1.9l5.9 1.8L20.7 5c.6-.4 1.2-.2.7.2z"/></svg>
+        Descargar la app
+      </a>
+      <a class="btn btn-ghost" href="/solicitar">Solicitar serie, peli o canal</a>
+    </div>
+    <div class="mini rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Series y películas</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>TV en vivo con guía</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Perfiles y modo Kids</span>
+    </div>
+
+    <div class="stage rv" aria-hidden="true">
+      <div class="float f1"><b>Ahora en TV</b><small>20:00–20:30 · Sí quiero</small><div class="bar"><i></i></div></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="hero-card">
+            <div class="ttl">Tu próxima serie favorita</div>
+            <div class="sub">Serie · 2024</div>
+            <div class="play">▶ Reproducir</div>
+          </div>
+          <div class="row-t">Creemos que estos te encantarán</div>
+          <div class="posters"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+          <div class="dock">
+            <b class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></b>
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></b>
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></b>
+            <b><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b>
+          </div>
+        </div>
+      </div>
+      <div class="float f2"><b>Continuar viendo</b><small>Episodio 4 · quedan 18 min</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="funciones">
+  <div class="wrap">
+    <div class="head c rv">
+      <div class="eyebrow">Funciones</div>
+      <h2>Todo lo que esperas de una app premium</h2>
+      <p class="sec-lead">Cuidamos cada detalle para que ver contenido sea simple desde el primer toque.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>TV en vivo con guía</h3>
+        <p>Mira qué está al aire, cuánto falta y qué sigue en cada canal, con filtros por categoría.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg></div>
+        <h3>Series y películas</h3>
+        <p>Catálogo organizado por categorías y géneros, con portada, descripción y ficha completa.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <h3>Reproductor potente</h3>
+        <p>Calidad, velocidad, audio y subtítulos a tu gusto. Gestos de brillo y volumen, y doble toque para saltar 10 segundos.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Continúa donde quedaste</h3>
+        <p>La app recuerda tu progreso y pasa solita al siguiente episodio cuando termina el actual.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="18" cy="9" r="2.5"/><path d="M17 14.2c2.7.3 4.5 2.1 4.5 5"/></svg></div>
+        <h3>Perfiles y modo Kids</h3>
+        <p>Cada persona con su perfil y su lista. El perfil Kids muestra solo contenido para niños.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3>Mi lista y Me gusta</h3>
+        <p>Guarda lo que quieres ver después y marca tus favoritos con un toque.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Búsqueda rápida</h3>
+        <p>Encuentra cualquier título en segundos, sin recorrer listas interminables.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></div>
+        <h3>Comparte con un enlace</h3>
+        <p>Manda un título a un amigo: al tocar el enlace se abre directo en la app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tv">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">TV en vivo</div>
+      <h2>Sabe qué están pasando, sin cambiar de canal</h2>
+      <p class="sec-lead">Cada canal muestra el programa al aire con su barra de progreso y lo que viene después. Filtra por categoría y llega a lo que buscas en un toque.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Programa actual y siguiente en cada canal</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Barra de progreso que avanza sola</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Categorías: noticias, deportes, películas, infantil y más</li>
+      </ul>
+    </div>
+    <div class="tv rv" aria-hidden="true">
+      <div class="tv-h"><span class="chip on">Todos</span><span class="chip">Deportes</span><span class="chip">Películas</span><span class="chip">Infantil</span></div>
+      <div class="ch"><div class="lg" style="background:linear-gradient(135deg,#d10f2b,#7a0a1c)">TV1</div>
+        <div class="ch-i"><strong>Canal Uno</strong><span>20:00–20:30 · Noticiero central</span><div class="pg"><i style="width:64%"></i></div><span>Sigue: 20:30 · Novela de la noche</span></div></div>
+      <div class="ch"><div class="lg" style="background:linear-gradient(135deg,#2f7bff,#12286b)">CIN</div>
+        <div class="ch-i"><strong>Cine Max</strong><span>19:45–22:00 · Película de acción</span><div class="pg"><i style="width:28%"></i></div><span>Sigue: 22:00 · Estreno de la semana</span></div></div>
+      <div class="ch"><div class="lg" style="background:linear-gradient(135deg,#ffb020,#a85a00)">KID</div>
+        <div class="ch-i"><strong>Canal Kids</strong><span>20:13–20:20 · Caricaturas</span><div class="pg"><i style="width:85%"></i></div><span>Sigue: 20:20 · Aventuras</span></div></div>
+      <div class="ch"><div class="lg" style="background:linear-gradient(135deg,#27c46b,#0b5a30)">DEP</div>
+        <div class="ch-i"><strong>Deportes en vivo</strong><span>20:00–22:00 · Fútbol</span><div class="pg"><i style="width:41%"></i></div><span>Sigue: 22:00 · Resumen</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head c rv">
+      <div class="eyebrow">Cómo empezar</div>
+      <h2>Listo para ver en tres pasos</h2>
+      <p class="sec-lead">Sin configuraciones raras. En un par de minutos ya estás dentro.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Descarga la app</h3><p>Toca Descargar y baja la última versión para Android.</p></div>
+      <div class="step rv"><h3>Crea tu cuenta</h3><p>Regístrate con tu correo y elige tu perfil. Si venías de un enlace compartido, el título se abre solo.</p></div>
+      <div class="step rv"><h3>Disfruta</h3><p>Explora series, películas y canales en vivo. Tu progreso queda guardado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head c rv">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>¿Para qué dispositivos está disponible?</summary><p>Por ahora NeoStream es para teléfonos y tablets Android.</p></details>
+      <details class="rv"><summary>¿Cómo la instalo?</summary><p>Descarga el archivo desde esta web y ábrelo. Si Android te lo pide, permite la instalación desde tu navegador solo para este archivo.</p></details>
+      <details class="rv"><summary>¿Necesito una cuenta?</summary><p>Sí. Te registras con tu correo y una contraseña, y luego eliges o creas tu perfil.</p></details>
+      <details class="rv"><summary>¿Cómo comparto un título con un amigo?</summary><p>En la ficha de cualquier serie o película toca <b>Compartir</b>. Tu amigo recibe un enlace que abre ese título directamente en la app, o lo lleva a descargarla si aún no la tiene.</p></details>
+      <details class="rv"><summary>¿Se guarda lo que voy viendo?</summary><p>Sí. La app recuerda hasta dónde llegaste en cada película o episodio y te lo muestra en “Continuar viendo”.</p></details>
+      <details class="rv"><summary>¿Cómo me mantengo actualizado?</summary><p>Descarga siempre la última versión desde esta web para tener las mejoras más recientes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv">
+      <img src="/logo.png" alt="NeoStream" width="76" height="76">
+      <h2>Empieza a ver hoy mismo</h2>
+      <p>Descarga NeoStream y ten series, películas y TV en vivo en la palma de tu mano.</p>
+      <a class="btn btn-main" href="/descargar" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.2c.4-1.6-.6-2.3-1.7-1.9L1.4 9.6c-1.5.6-1.5 1.5-.3 1.9l5.9 1.8L20.7 5c.6-.4 1.2-.2.7.2z"/></svg>
+        Descargar la app
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand" style="font-size:16px"><img src="/logo.png" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:8px">NeoStream</div>
+    <div>© <span id="y">2026</span> NeoStream · Hecho para Android</div>
+    <a href="https://t.me/neostream_app" rel="noopener">Síguenos en Telegram</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById("y").textContent = new Date().getFullYear();
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+})();
+</script>
+</body>
+</html>
