@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>NeoStream · Activación</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#07070a;color:#fff;font-family:system-ui,sans-serif}
+header{padding:14px 16px;border-bottom:1px solid #222;font-weight:800;font-size:1.3rem;color:#e50914}
+header small{display:block;font-size:.75rem;color:#aaa;font-weight:400}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word;background:#1c1c22;align-self:flex-start}
+.m.cliente{align-self:flex-end;background:#b20710}
+form{display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+input{flex:1;min-width:0;padding:12px 16px;border-radius:24px;border:1px solid #333;background:#111;color:#fff;font-size:1rem}
+button{border:0;border-radius:24px;padding:0 20px;background:#e50914;color:#fff;font-weight:700}
+:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<header>NeoStream<small id="equipo">Activación</small></header>
+<div id="chat" aria-live="polite"></div>
+<form id="f"><input id="t" maxlength="500" placeholder="Escribe un mensaje" autocomplete="off" disabled><button id="b" disabled>Enviar</button></form>
+<script>
+const KEY = "AIzaSyDrOObybxH1EZIM0CX3Chxco4xc4BuG-TA";
+const DB = "https://neostream-973bf-default-rtdb.firebaseio.com";
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const dato = k => (q.get(k) || "").slice(0, 40);
+const info = { marca: dato("marca"), modelo: dato("modelo"), android: dato("android"), codigo: dato("codigo"), tipo: dato("codigo") ? "tv" : "usuario" };
+let ses, vistos = "";
+
+function burbuja(texto, de) {
+  const d = document.createElement("div");
+  d.className = "m " + (de || "");
+  d.textContent = texto;
+  $("chat").append(d);
+  d.scrollIntoView();
+}
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || r.status);
+  return j;
+}
+async function sesion() {
+  if (ses && ses.vence > Date.now()) return ses;
+  const rt = localStorage.getItem("rt");
+  if (rt) {
+    try {
+      const j = await post("https://securetoken.googleapis.com/v1/token?key=" + KEY, { grant_type: "refresh_token", refresh_token: rt });
+      return ses = { uid: j.user_id, token: j.id_token, vence: Date.now() + 3000000 };
+    } catch (e) { localStorage.removeItem("rt"); }
+  }
+  const j = await post("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, { returnSecureToken: true });
+  localStorage.setItem("rt", j.refreshToken);
+  return ses = { uid: j.localId, token: j.idToken, vence: Date.now() + 3000000 };
+}
+async function api(ruta, metodo, body) {
+  const s = await sesion();
+  const r = await fetch(`${DB}/chats/${s.uid}${ruta}.json?auth=${s.token}`, { method: metodo || "GET", body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const enviar = texto => api("/mensajes", "POST", { de: "cliente", texto, fecha: { ".sv": "timestamp" } });
+
+async function leer() {
+  const m = Object.values(await api("/mensajes") || {});
+  const firma = JSON.stringify(m);
+  if (firma === vistos) return;
+  vistos = firma;
+  $("chat").textContent = "";
+  burbuja("Hola. Recibimos tu solicitud; te responderemos por este chat.");
+  m.forEach(x => burbuja(x.texto, x.de));
+}
+
+(async () => {
+  if (!info.marca || !info.modelo) {
+    burbuja("No recibimos los datos de tu equipo, así que tu petición no será recibida. Abre esta página desde la app NeoStream.");
+    return;
+  }
+  const equipo = `${info.marca} ${info.modelo} · Android ${info.android}` + (info.codigo ? ` · Código ${info.codigo}` : "");
+  $("equipo").textContent = equipo;
+  try {
+    await api("/info", "PUT", info);
+    const pedido = "pedido:" + info.codigo + info.modelo;
+    if (!localStorage.getItem(pedido)) {
+      await enviar((info.codigo ? "Solicito activar mi televisor. " : "Solicito usuario y contraseña. ") + equipo);
+      localStorage.setItem(pedido, "1");
+    }
+    await leer();
+    $("t").disabled = $("b").disabled = false;
+    setInterval(() => document.hidden || leer().catch(() => {}), 4000);
+  } catch (e) {
+    const m = String(e.message);
+    const causa = /ADMIN_ONLY|OPERATION_NOT_ALLOWED/.test(m) ? "El acceso anónimo está desactivado en Firebase."
+      : /^40[13]$/.test(m) ? "Las reglas de Firebase rechazaron el chat."
+      : /API key|referer|blocked/i.test(m) ? "La clave de Firebase no permite esta web." : "Revisa tu conexión.";
+    burbuja("No se pudo conectar. " + causa + " (" + m + ")");
+  }
+})();
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const v = $("t").value.trim();
+  if (!v) return;
+  $("t").value = "";
+  try { await enviar(v); await leer(); } catch (err) { $("t").value = v; }
+};
+</script>
+</body>
+</html>
